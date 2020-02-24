@@ -20,7 +20,7 @@ back end api: http://127.0.0.1:8000/api/author/
         "last_name": "",
         "host": "http://127.0.0.1:3000/",
         "github": null,
-        "bio": null,
+        "bio": "This is user2",
         "url": "http://127.0.0.1:3000/author/user2"
     }
 ]
