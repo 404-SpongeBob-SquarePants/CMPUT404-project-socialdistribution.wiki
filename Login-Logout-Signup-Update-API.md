@@ -14,13 +14,40 @@ Content-Type: application/json
     "password":"passqwer"
 }
 ```
-**response format**
+**login successfully response format**
 ```json
 {
     "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
 }
 ```
-**This key will be used as part of the header to send GET request further**
+> This key will be used as part of the header to send GET request further**
+
+**author not approved yet response format**
+```json
+{
+    "non_field_errors": [
+        "Unable to log in with provided credentials."
+    ]
+}
+```
+
+**email and password not match response format**
+```json
+{
+    "non_field_errors": [
+        "Unable to log in with provided credentials."
+    ]
+}
+```
+
+**author not existed response format**
+```json
+{
+    "non_field_errors": [
+        "Unable to log in with provided credentials."
+    ]
+}
+```
 ## Sign up the new author
 front end: http://127.0.0.1:3000/signup/
 
