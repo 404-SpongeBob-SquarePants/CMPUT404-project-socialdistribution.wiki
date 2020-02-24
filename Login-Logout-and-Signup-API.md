@@ -30,10 +30,10 @@ Host: localhost:8000
 Content-Type: application/json
 
 {
-	"username":"user6",
-	"email":"user6@email.com",
-	"password1":"passqwer",
-	"password2":"passqwer"
+    "username":"user6",
+    "email":"user6@email.com",
+    "password1":"passqwer",
+    "password2":"passqwer"
 }
 ```
 back end api: http://127.0.0.1:8000/api/signup/
