@@ -1,35 +1,73 @@
 ## **Author and Admin**
 
-#### As an author, signup: `/api/user/signup/  POST` 
+#### As an author, signup: ``/api/user/signup/  POST`` 
 
-#### As an admin or author, login: `/api/user/login/  POST` 
+#### As an admin or author, login: ``/api/user/login/  POST`` 
+Request body format:
+```
+{
+    "email":"user1@email.com",
+    "password":"passqwer"
+}
+```
+Response status code and body format:
+```
+200
+{
+    "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
+}
+```
+```
+400
+{
+    "non_field_errors": [
+        "The email and the password is not matched."
+    ]
+}
+```
+```
+400
+{
+    "non_field_errors": [
+        "This email has not registered yet."
+    ]
+}
+```
+#### As an admin or author, view all authors' profiles: ``/api/user/author/  GET``
 
-#### As an admin or author, view all authors' profiles: `/api/user/author/  GET`
+#### As an admin or author, view an author's profile: ``/api/user/author/{USERNAME}/  GET``
 
-#### As an admin or author, view an author's profile: `/api/user/author/{USERNAME}/  GET`
+#### Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PUT``
 
-#### Update an author's profile as its owner or admin: `/api/user/author/{USERNAME}/  PUT`
+#### Partially Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
 
-#### Partially Update an author's profile as its owner or admin: `/api/user/author/{USERNAME}/  PATCH`
-
-#### Delete an author's profile as its owner or admin: `/api/user/author/{USERNAME}/  DELETE`
+#### Delete an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  DELETE``
 
 ***
 
 ## **Post**
 
-#### As an author, view my own posts and its comments: `/api/post/myPosts/  GET` 
+#### As an author, view my own posts and its comments: ``/api/post/myPosts/  GET`` 
 
-#### As an author, view a specific post of mine and its comments: `/api/post/myPosts/{POSTID}/  GET` 
+#### As an author, view a specific post of mine and its comments: ``/api/post/myPosts/{POSTID}/  GET`` 
 
-#### As an author, view all posts that are visible to me and their comments: `/api/post/visiblePosts/  GET` 
+#### As an author, view all posts that are visible to me and their comments: ``/api/post/visiblePosts/  GET`` 
 
-#### As an author, view a specific post that is visible to me and their comments: `/api/post/visiblePosts/{POSTID}/  GET` 
+#### As an author, view a specific post that is visible to me and their comments: ``/api/post/visiblePosts/{POSTID}/  GET`` 
 
-#### As an author, post a post: `/api/post/myPosts/  POST` or `/api/post/visiblePosts/ POST`
+#### As an author, post a post: ``/api/post/myPosts/  POST`` or ``/api/post/visiblePosts/ POST``
 
-#### As an author, update a post: `/api/post/myPosts/{POSTID}/  POST` or `/api/post/visiblePosts/{POSTID}/ POST`
+#### As an author, update a post: ``/api/post/myPosts/{POSTID}/  POST`` or ``/api/post/visiblePosts/{POSTID}/ POST``
 
-#### As an author, partially update a post: `/api/post/myPosts/{POSTID}/  PATCH` or `/api/post/visiblePosts/{POSTID}/ PATCH`
+#### As an author, partially update a post: ``/api/post/myPosts/{POSTID}/  PATCH`` or ``/api/post/visiblePosts/{POSTID}/ PATCH``
 
-#### As an author, delete a post: `/api/post/myPosts/{POSTID}/  DELETE` or `/api/post/visiblePosts/{POSTID}/ DELETE`
+#### As an author, delete a post: ``/api/post/myPosts/{POSTID}/  DELETE`` or ``/api/post/visiblePosts/{POSTID}/ DELETE``
+
+**Default Headers in HTTP requests**
+```
+Authorization: "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified above
+Content-type:"application/json"
+Host: {HOST}
+Content-Length: {ANINTEGER}
+Connection: keep-alive
+```
