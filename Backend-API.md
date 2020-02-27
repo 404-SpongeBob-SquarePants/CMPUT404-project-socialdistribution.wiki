@@ -1,7 +1,7 @@
 ## **Author and Admin**
 
 #### As an author, signup: ``/api/user/signup/  POST`` 
-Request body format:
+Request format:
 ```
 {
 	"username":"user2",
@@ -51,7 +51,7 @@ Response status code and body format:
 }
 ```
 #### As an admin or author, login: ``/api/user/login/  POST`` 
-Request body format:
+Request format:
 ```
 {
     "email":"user1@email.com",
@@ -184,10 +184,41 @@ Response status code and body format:
     ]
 }
 ```
-#### Partially Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
 
 #### Delete an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  DELETE``
-
+Request format: Authorization required. Body not required.
+Response status code and body format:
+```
+204 No Content
+{
+    "username": "user2",
+    "email": "user2@email.com",
+    "first_name": "",
+    "last_name": "",
+    "host": "http://127.0.0.1:3000/",
+    "github": "http://github.com/user2",
+    "bio": "I am a student",
+    "url": "http://127.0.0.1:3000/author/user2"
+}
+```
+```
+401 Unauthorized
+{
+    "detail": "Authentication credentials were not provided."
+}
+```
+```
+401 Unauthorized
+{
+    "detail": "Invalid token."
+}
+```
+```
+403 Forbidden
+{
+    "detail": "You must be the owner of the object."
+}
+```
 ***
 
 ## **Post**
