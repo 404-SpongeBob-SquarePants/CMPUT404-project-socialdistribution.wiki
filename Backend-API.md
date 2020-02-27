@@ -82,7 +82,8 @@ Response status code and body format:
 }
 ```
 #### As anyone (even anonymous), view all authors' profiles: ``/api/user/author/  GET``
-Request format: No body.
+Request format: Body not required.
+
 Response status code and body format:
 ```
 200 OK
@@ -110,7 +111,8 @@ Response status code and body format:
 ]
 ```
 #### As anyone (even anonymous), view an author's profile: ``/api/user/author/{USERNAME}/  GET``
-Request format: No body.
+Request format: Body not required.
+
 Response status code and body format:
 ```
 200 OK
@@ -187,19 +189,10 @@ Response status code and body format:
 
 #### Delete an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  DELETE``
 Request format: Authorization required. Body not required.
+
 Response status code and body format:
 ```
 204 No Content
-{
-    "username": "user2",
-    "email": "user2@email.com",
-    "first_name": "",
-    "last_name": "",
-    "host": "http://127.0.0.1:3000/",
-    "github": "http://github.com/user2",
-    "bio": "I am a student",
-    "url": "http://127.0.0.1:3000/author/user2"
-}
 ```
 ```
 401 Unauthorized
