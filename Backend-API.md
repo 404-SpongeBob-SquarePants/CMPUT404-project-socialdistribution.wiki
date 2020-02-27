@@ -81,10 +81,50 @@ Response status code and body format:
     ]
 }
 ```
-#### As an admin or author, view all authors' profiles: ``/api/user/author/  GET``
-
-#### As an admin or author, view an author's profile: ``/api/user/author/{USERNAME}/  GET``
-
+#### As anyone (even anonymous), view all authors' profiles: ``/api/user/author/  GET``
+Request format: No body.
+Response status code and body format:
+```
+200 OK
+[
+    {
+        "username": "user1",
+        "email": "user1@email.com",
+        "first_name": "",
+        "last_name": "",
+        "host": "http://127.0.0.1:3000/",
+        "github": null,
+        "bio": null,
+        "url": "http://127.0.0.1:3000/author/user1"
+    },
+    {
+        "username": "user2",
+        "email": "user2@gmail.com",
+        "first_name": "",
+        "last_name": "",
+        "host": "http://127.0.0.1:3000/",
+        "github": null,
+        "bio": null,
+        "url": "http://127.0.0.1:3000/author/user2"
+    }
+]
+```
+#### As anyone (even anonymous), view an author's profile: ``/api/user/author/{USERNAME}/  GET``
+Request format: No body.
+Response status code and body format:
+```
+200 OK
+{
+    "username": "user1",
+    "email": "user1@email.com",
+    "first_name": "",
+    "last_name": "",
+    "host": "http://127.0.0.1:3000/",
+    "github": null,
+    "bio": null,
+    "url": "http://127.0.0.1:3000/author/user1"
+}
+```
 #### Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PUT``
 
 #### Partially Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
