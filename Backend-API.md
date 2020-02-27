@@ -1,7 +1,55 @@
 ## **Author and Admin**
 
 #### As an author, signup: ``/api/user/signup/  POST`` 
-
+Request body format:
+```
+{
+	"username":"user2",
+	"email":"user2@gmail.com",
+	"password1":"passqwer",
+	"password2":"passqwer"
+}
+```
+Response status code and body format:
+```
+201 Created
+{
+    "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
+}
+```
+```
+400 Bad Request
+{
+    "non_field_errors": [
+        "The two password fields didn't match."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "username": [
+        "A user with that username already exists."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "email": [
+        "A user is already registered with this e-mail address."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "password1": [
+        "This password is too short. It must contain at least 8 characters.",
+        "This password is too common."
+    ]
+}
+```
 #### As an admin or author, login: ``/api/user/login/  POST`` 
 Request body format:
 ```
@@ -12,13 +60,13 @@ Request body format:
 ```
 Response status code and body format:
 ```
-200
+200 OK
 {
     "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
 }
 ```
 ```
-400
+400 Bad request
 {
     "non_field_errors": [
         "The email and the password is not matched."
@@ -26,7 +74,7 @@ Response status code and body format:
 }
 ```
 ```
-400
+400 Bad request
 {
     "non_field_errors": [
         "This email has not registered yet."
