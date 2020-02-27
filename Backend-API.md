@@ -125,8 +125,65 @@ Response status code and body format:
     "url": "http://127.0.0.1:3000/author/user1"
 }
 ```
-#### Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PUT``
-
+#### Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PUT or PATCH``
+Request format: Authorization required
+```
+{
+    "username": "user2",
+    "email": "user2@email.com",
+    "first_name": "",
+    "last_name": "",
+    "host": "http://127.0.0.1:3000/",
+    "github": "https://github.com/user2",
+    "displayName": "Jackie Chan",
+    "bio": "I am a student"
+}
+```
+Response status code and body format:
+```
+200 OK
+{
+    "username": "user2",
+    "email": "user2@email.com",
+    "first_name": "",
+    "last_name": "",
+    "host": "http://127.0.0.1:3000/",
+    "github": "http://github.com/user2",
+    "bio": "I am a student",
+    "url": "http://127.0.0.1:3000/author/user2"
+}
+```
+```
+401 Unauthorized
+{
+    "detail": "Authentication credentials were not provided."
+}
+```
+```
+403 Forbidden
+{
+    "detail": "You must be the owner of the object."
+}
+```
+```
+400 Bad Request
+{
+    "github": [
+        "Enter a valid URL."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "username": [
+        "A user with that username already exists."
+    ],
+    "email": [
+        "User with this email already exists."
+    ]
+}
+```
 #### Partially Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
 
 #### Delete an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  DELETE``
