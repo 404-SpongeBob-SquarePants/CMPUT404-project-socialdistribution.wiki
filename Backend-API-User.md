@@ -2,9 +2,6 @@
 ```
 Authorization: "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified below
 Content-type:"application/json"
-Host: {HOST}
-Content-Length: {ANINTEGER}
-Connection: keep-alive
 ```
 ***
 
