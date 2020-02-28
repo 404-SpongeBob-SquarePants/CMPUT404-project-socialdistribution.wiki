@@ -31,6 +31,14 @@ Response status code and body format:
 400 Bad Request
 {
     "non_field_errors": [
+        "User is not approved yet."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "non_field_errors": [
         "The two password fields didn't match."
     ]
 }
