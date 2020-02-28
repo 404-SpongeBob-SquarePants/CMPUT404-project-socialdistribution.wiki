@@ -39,6 +39,14 @@ Response status code and body format:
 400 Bad Request
 {
     "non_field_errors": [
+        "This email has not registered yet."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "non_field_errors": [
         "The two password fields didn't match."
     ]
 }
@@ -48,6 +56,14 @@ Response status code and body format:
 {
     "username": [
         "A user with that username already exists."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "username": [
+        "The email and the password are not matched."
     ]
 }
 ```
