@@ -1,7 +1,7 @@
 **Default Headers in HTTP requests**
 ```
-Authorization: "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified below
-Content-type:"application/json"
+"Authorization" : "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified below
+"Content-type" : "application/json"
 ```
 ***
 
@@ -158,7 +158,7 @@ Response status code and body format:
     "url": "http://127.0.0.1:3000/author/user1"
 }
 ```
-#### 5. Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PUT or PATCH``
+#### 5. Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
 Request format: Authorization required
 ```
 {
