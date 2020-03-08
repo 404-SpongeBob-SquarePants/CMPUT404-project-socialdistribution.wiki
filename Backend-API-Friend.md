@@ -106,6 +106,7 @@ Response status code and body format:
 Request format:
 ```
 {
+    "f1Id","user1",
     "status","R"
 }
 ```
