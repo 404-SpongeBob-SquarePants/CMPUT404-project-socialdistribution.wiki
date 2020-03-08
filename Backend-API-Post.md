@@ -1,6 +1,6 @@
 ## **Post**
 
-#### 1. As anyone, view a author's timeline posts: ``/api/user/{USERNAME}/user_posts/  GET`` 
+#### 1. As anyone, view a author's timeline posts: ``/api/user/author/{USERNAME}/user_posts/  GET`` 
 
 Request format: Body not required. Authorization optional.
 
