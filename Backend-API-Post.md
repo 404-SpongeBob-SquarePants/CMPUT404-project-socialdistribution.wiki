@@ -1,87 +1,58 @@
 ## **Post**
 
-#### 1. As an author, view my own posts: ``/api/post/myPosts/  GET`` 
+#### 1. As anyone, view a author's timeline posts: ``/api/user/{USERNAME}/user_posts/  GET`` 
 
-Request format: Body not required. Authorization required.
+Request format: Body not required. Authorization optional.
 
 Response status code and body format:
 ```
 200 OK
 [
     {
-        "id": "e7fe71f0-b0ed-42ea-a938-2d36b2174688",
+        "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
+        "source": "http://127.0.0.1:3000/",
+        "origin": "http://127.0.0.1:3000/",
+        "title": "post1",
+        "description": "",
+        "content": "this is post1 by user 1",
+        "contentType": "text/markdown",
+        "isImage": false,
+        "images": "",
+        "categories": "",
+        "published": "2020-03-07T14:02:07.801178-07:00",
+        "updated": "2020-03-07T14:02:07.801211-07:00",
+        "visibility": "PUBLIC",
+        "visibleTo": "",
+        "unlisted": false,
+        "author": "user1"
+    },
+    {
+        "id": "9636acbc-4abd-4db9-9046-72b01870f9ca",
         "source": "http://127.0.0.1:3000/",
         "origin": "http://127.0.0.1:3000/",
         "title": "post2",
         "description": "des2",
-        "content": "This post 2 by user 2",
+        "content": "This post2 by user2",
         "contentType": "text/plain",
         "isImage": false,
         "images": "",
-        "categories": "study",
-        "published": "2020-02-27T15:10:30.635725-07:00",
-        "visibility": "PUBLIC",
+        "categories": "",
+        "published": "2020-03-07T14:08:52.725187-07:00",
+        "updated": "2020-03-07T19:04:08.973146-07:00",
+        "visibility": "FOAF",
         "visibleTo": "",
         "unlisted": false,
-        "author": 3
-    },
-    {
-        "id": "4818b521-db61-4149-9aaa-e87ed4f06a35",
-        "source": "http://127.0.0.1:3000/",
-        "origin": "http://127.0.0.1:3000/",
-        "title": "post4",
-        "description": "des4",
-        "content": "This post4 by user3",
-        "contentType": "text/plain",
-        "isImage": false,
-        "images": null,
-        "categories": null,
-        "published": "2020-02-27T15:51:09.268737-07:00",
-        "visibility": "PUBLIC",
-        "visibleTo": "",
-        "unlisted": false,
-        "author": 7
+        "author": "user1"
     }
 ]
 ```
 ```
 401 Unauthorized
 {
-    "detail": "Authentication credentials were not provided."
+    "detail": "Invalid token."
 }
 ```
-#### 2. As an author, view a specific post of mine: ``/api/post/myPosts/{POSTID}/  GET`` 
-
-Request format: Body not required. Authorization required.
-
-Response status code and body format:
-```
-200 OK
-{
-    "id": "4818b521-db61-4149-9aaa-e87ed4f06a35",
-    "source": "http://127.0.0.1:3000/",
-    "origin": "http://127.0.0.1:3000/",
-    "title": "post4",
-    "description": "des4",
-    "content": "This post4 by user3",
-    "contentType": "text/plain",
-    "isImage": false,
-    "images": null,
-    "categories": null,
-    "published": "2020-02-27T15:51:09.268737-07:00",
-    "visibility": "PUBLIC",
-    "visibleTo": "",
-    "unlisted": false,
-    "author": 7
-}
-```
-```
-404 Not Found
-{
-    "detail": "Not found."
-}
-```
-#### 3. As anyone, view all posts that are visible to me: ``/api/post/visiblePosts/  GET`` 
+#### 2. As anyone, view all posts that are visible to me: ``/api/post/ GET`` 
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
@@ -89,22 +60,39 @@ Response status code and body format:
 200 OK
 Same as 1. responses.
 ```
-#### 4. As anyone, view a specific post that is visible to me: ``/api/post/visiblePosts/{POSTID}/  GET`` 
+#### 3. As anyone, view a specific post: ``/api/post/{POST_ID}/  GET`` 
+
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
 ```
 200 OK
-Same as 2. response.
+{
+    "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
+    "source": "http://127.0.0.1:3000/",
+    "origin": "http://127.0.0.1:3000/",
+    "title": "post1",
+    "description": "",
+    "content": "this is post1 by user 1",
+    "contentType": "text/markdown",
+    "isImage": false,
+    "images": "",
+    "categories": "",
+    "published": "2020-03-07T14:02:07.801178-07:00",
+    "updated": "2020-03-07T14:02:07.801211-07:00",
+    "visibility": "PUBLIC",
+    "visibleTo": "",
+    "unlisted": false,
+    "author": "user1"
+}
 ```
-
 ```
 404 Not Found
 {
     "detail": "Not found."
 }
 ```
-#### 5. As an author, post a post: ``/api/post/myPosts/  POST`` or ``/api/post/visiblePosts/ POST``
+#### 4. As an author, post a post: ``/api/post/  POST``
 Request format: Authorization required.
 
 ```
@@ -119,7 +107,6 @@ Request format: Authorization required.
 	"unlisted": false                 //optional, default: false
 }
 ```
-
 Note: 
 
 If **isImage** is **false**: contentType is chosen from {"text/plain", "text/markdown"}
@@ -157,7 +144,7 @@ Response status code and body format:
 }
 ```
 
-#### 6. As an author, update a post: ``/api/post/myPosts/{POSTID}/  PATCH`` or ``/api/post/visiblePosts/{POSTID}/ PATCH``
+#### 5. As an author, update a post: ``/api/post/{POSTID}/  PATCH``
 Request format: Authorization required.
 ```
 {
@@ -188,7 +175,7 @@ Response status code and body format:
 ```
 
 Response status code and body format:
-#### 7. As an author, delete a post: ``/api/post/myPosts/{POSTID}/  DELETE`` or ``/api/post/visiblePosts/{POSTID}/ DELETE``
+#### 6. As an author, delete a post: ``/api/post/{POSTID}/  DELETE``
 Request format:  Body not required. Authorization required.
 
 Response status code and body format:
