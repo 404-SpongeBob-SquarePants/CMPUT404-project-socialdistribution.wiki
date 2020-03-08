@@ -6,7 +6,25 @@
 ***
 
 ## **Author and Admin**
+#### 0. Get current logged-in user, signup: ``/api/user/author/current_user/  GET`` 
+Request format: Body not required. Authorization required.
 
+Response status code and body format:
+```
+200
+{
+    "username": "user3",
+    "email": "user3@email.com",
+    "displayName": null,
+    "host": "http://127.0.0.1:3000/",
+    "github": null,
+    "bio": null,
+    "url": "http://127.0.0.1:3000/author/user3"
+}
+```
+```
+401 Unauthorized //when token not provided.
+```
 #### 1. As an author, signup: ``/api/user/signup/  POST`` 
 Request format:
 ```
