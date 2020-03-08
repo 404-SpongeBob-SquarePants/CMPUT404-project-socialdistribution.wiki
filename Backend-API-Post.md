@@ -10,15 +10,7 @@ Response status code and body format:
 [
     {
         "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
-        "author": {
-            "username": "user1",
-            "email": "user1@email.com",
-            "displayName": "Jackie Chans",
-            "host": "http://127.0.0.1:3000/",
-            "github": "https://github.com/user2",
-            "bio": "I am a user1",
-            "url": "http://127.0.0.1:3000/author/user1"
-        },
+        "author": "user1",
         "source": "http://127.0.0.1:3000/",
         "origin": "http://127.0.0.1:3000/",
         "title": "post1",
@@ -36,15 +28,7 @@ Response status code and body format:
     },
     {
         "id": "9636acbc-4abd-4db9-9046-72b01870f9ca",
-        "author": {
-            "username": "user1",
-            "email": "user1@email.com",
-            "displayName": "Jackie Chans",
-            "host": "http://127.0.0.1:3000/",
-            "github": "https://github.com/user2",
-            "bio": "I am a user1",
-            "url": "http://127.0.0.1:3000/author/user1"
-        },
+        "author": "user1",
         "source": "http://127.0.0.1:3000/",
         "origin": "http://127.0.0.1:3000/",
         "title": "post2",
@@ -85,6 +69,7 @@ Response status code and body format:
 200 OK
 {
     "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
+    "author": "user1",
     "source": "http://127.0.0.1:3000/",
     "origin": "http://127.0.0.1:3000/",
     "title": "post1",
@@ -98,8 +83,7 @@ Response status code and body format:
     "updated": "2020-03-07T14:02:07.801211-07:00",
     "visibility": "PUBLIC",
     "visibleTo": "",
-    "unlisted": false,
-    "author": "user1"
+    "unlisted": false
 }
 ```
 ```
