@@ -19,7 +19,8 @@ Response status code and body format:
     "host": "http://127.0.0.1:3000/",
     "github": null,
     "bio": null,
-    "url": "http://127.0.0.1:3000/author/user3"
+    "url": "http://127.0.0.1:3000/author/user3",
+    "is_staff" : true
 }
 ```
 ```
