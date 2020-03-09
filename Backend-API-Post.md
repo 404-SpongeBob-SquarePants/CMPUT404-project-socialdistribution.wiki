@@ -33,7 +33,7 @@ Response status code and body format:
         "origin": "http://127.0.0.1:3000/",
         "title": "post2",
         "description": "des2",
-        "content": "This post2 by user2",
+        "content": "This post2 by user1",
         "contentType": "text/plain",
         "isImage": false,
         "images": "",
