@@ -72,7 +72,7 @@ Request format:
 ```
 Response status code and body format:
 ```
-200 OK
+201 Created
 {
     "id": "13f243ed-eb0d-4233-96e8-e25774ea32e5",
     "date": "2020-03-07",
