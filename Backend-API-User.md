@@ -263,3 +263,17 @@ Response status code and body format:
 }
 ```
 ***
+#### 7. Get a list of usernames : ``/api/user/author/username_list/  GET`` 
+Request format: Body not required. Authorization required.
+
+Response status code and body format:
+```
+200
+{
+    "usernames": [
+        "user1",
+        "user2",
+        "user3"
+    ]
+}
+```
