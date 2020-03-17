@@ -10,6 +10,7 @@ Response status code and body format:
 [
     {
         "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
+        "comments_count": "1",
         "author": "user1",
         "source": "http://127.0.0.1:3000/",
         "origin": "http://127.0.0.1:3000/",
@@ -28,6 +29,7 @@ Response status code and body format:
     },
     {
         "id": "9636acbc-4abd-4db9-9046-72b01870f9ca",
+        "comments_count": "1",
         "author": "user1",
         "source": "http://127.0.0.1:3000/",
         "origin": "http://127.0.0.1:3000/",
@@ -69,6 +71,7 @@ Response status code and body format:
 200 OK
 {
     "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
+    "comments_count": "1",
     "author": "user1",
     "source": "http://127.0.0.1:3000/",
     "origin": "http://127.0.0.1:3000/",
@@ -119,6 +122,7 @@ Response status code and body format:
 201 Created
 {
     "id": "6ebf542e-37ab-4a2c-9672-a25df0964041",
+    "comments_count": "0",
     "source": "http://127.0.0.1:3000/",
     "origin": "http://127.0.0.1:3000/",
     "title": "post4",
@@ -157,6 +161,7 @@ Response status code and body format:
 200 OK
 {
     "id": "86b21c27-dc5a-481b-bf4c-dc684c6cff87",
+    "comments_count": "1",
     "source": "http://127.0.0.1:3000/",
     "origin": "http://127.0.0.1:3000/",
     "title": "post4",
