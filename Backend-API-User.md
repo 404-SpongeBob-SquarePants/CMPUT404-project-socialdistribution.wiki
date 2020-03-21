@@ -1,10 +1,3 @@
-**Default Headers in HTTP requests**
-```
-"Authorization" : "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified below
-"Content-type" : "application/json"
-```
-***
-
 ## **Author and Admin**
 #### 0. Get current logged-in user profile: ``/author/current_user/  GET`` 
 Request format: Body not required. Authorization required.
