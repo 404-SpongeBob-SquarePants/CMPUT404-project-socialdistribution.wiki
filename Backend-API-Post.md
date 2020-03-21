@@ -1,68 +1,131 @@
 ## **Post**
 
-#### 1. As anyone, view an author's timeline posts: ``/api/user/author/{USERNAME}/user_posts/  GET`` 
+#### 0. As anyone, view an author's timeline posts: ``/author/{AUTHOR_ID}/posts  GET`` 
 
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
 ```
 200 OK
-[
-    {
-        "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
-        "comments_count": "1",
-        "author": "user1",
-        "source": "http://127.0.0.1:3000/",
-        "origin": "http://127.0.0.1:3000/",
-        "title": "post1",
-        "description": "",
-        "content": "this is post1 by user 1",
-        "contentType": "text/markdown",
-        "isImage": false,
-        "images": "",
-        "categories": "",
-        "published": "2020-03-07T14:02:07.801178-07:00",
-        "updated": "2020-03-07T14:02:07.801211-07:00",
-        "visibility": "PUBLIC",
-        "visibleTo": "",
-        "unlisted": false
-    },
-    {
-        "id": "9636acbc-4abd-4db9-9046-72b01870f9ca",
-        "comments_count": "1",
-        "author": "user1",
-        "source": "http://127.0.0.1:3000/",
-        "origin": "http://127.0.0.1:3000/",
-        "title": "post2",
-        "description": "des2",
-        "content": "This post2 by user1",
-        "contentType": "text/plain",
-        "isImage": false,
-        "images": "",
-        "categories": "",
-        "published": "2020-03-07T14:08:52.725187-07:00",
-        "updated": "2020-03-07T19:04:08.973146-07:00",
-        "visibility": "FOAF",
-        "visibleTo": "",
-        "unlisted": false
-    }
-]
-```
-```
-401 Unauthorized
 {
-    "detail": "Invalid token."
+    "query": "posts",
+    "count": 3,
+    "size": 50,
+    "next": null,
+    "previous": null,
+    "posts": [
+        {
+            "title": "post3",
+            "source": "https://spongebook.herokuapp.com/posts/ceb360b5-4d35-4069-8af6-330090884b0c",
+            "origin": "https://spongebook.herokuapp.com/posts/ceb360b5-4d35-4069-8af6-330090884b0c",
+            "description": "",
+            "contentType": "text/markdown",
+            "content": "this is post3 by user2",
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user2",
+                "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa"
+            },
+            "categories": [],
+            "comments": [],
+            "published": "2020-03-21T01:44:59.123661-06:00",
+            "id": "ceb360b5-4d35-4069-8af6-330090884b0c",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        },
+        {
+            "title": "post2",
+            "source": "https://spongebook.herokuapp.com/posts/a545a5ab-2f84-4a58-9c58-ade985aa0191",
+            "origin": "https://spongebook.herokuapp.com/posts/a545a5ab-2f84-4a58-9c58-ade985aa0191",
+            "description": "",
+            "contentType": "text/markdown",
+            "content": "this is post2 by user2",
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user2",
+                "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa"
+            },
+            "categories": [],
+            "comments": [],
+            "published": "2020-03-21T01:44:40.281350-06:00",
+            "id": "a545a5ab-2f84-4a58-9c58-ade985aa0191",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        },
+        {
+            "title": "post1",
+            "source": "https://spongebook.herokuapp.com/posts/bb1cb114-561e-4948-9891-bb33249bb380",
+            "origin": "https://spongebook.herokuapp.com/posts/bb1cb114-561e-4948-9891-bb33249bb380",
+            "description": "",
+            "contentType": "text/markdown",
+            "content": "this is post 1 by user 2",
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user2",
+                "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa"
+            },
+            "categories": [],
+            "comments": [
+                {
+                    "author": {
+                        "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                        "host": "https://spongebook.herokuapp.com/",
+                        "displayName": "user1",
+                        "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+                    },
+                    "comment": "this is comment1 for post1 by user 1",
+                    "contentType": "text/markdown",
+                    "published": "2020-03-21T01:45:52-06:00",
+                    "id": "ab7cb0f6-5018-4479-a5cc-442f566f852c"
+                },
+                {
+                    "author": {
+                        "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                        "host": "https://spongebook.herokuapp.com/",
+                        "displayName": "user1",
+                        "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+                    },
+                    "comment": "this is comment2 for post1 by user 1",
+                    "contentType": "text/markdown",
+                    "published": "2020-03-21T01:46:49-06:00",
+                    "id": "ab7cb0f6-5018-4479-a5cc-442f566f852e"
+                }
+            ],
+            "published": "2020-03-21T01:44:25.145297-06:00",
+            "id": "bb1cb114-561e-4948-9891-bb33249bb380",
+            "visibility": "PUBLIC",
+            "visibleTo": [],
+            "unlisted": false
+        }
+    ]
 }
 ```
-#### 2. As anyone, view all posts that are visible to me: ``/api/post/ GET`` 
+
+#### 1. As anyone, view all posts that are visible to me: ``/author/posts GET`` 
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
 ```
 200 OK
-Same as 1. responses.
+Same as 0.'s responses.
 ```
-#### 3. As anyone, view a specific post: ``/api/post/{POST_ID}/  GET`` 
+
+#### 2. As anyone, view all posts marked as public on the local server: ``/posts  GET`` 
+
+Request format: Body not required.
+
+Response status code and body format:
+```
+200 OK
+Same as 0.'s responses.
+```
+
+#### 3. As anyone, view a single post: ``/posts/{POST_ID}  GET`` 
 
 Request format: Body not required. Authorization optional.
 
@@ -70,22 +133,49 @@ Response status code and body format:
 ```
 200 OK
 {
-    "id": "501ab617-f97f-4ab7-8c73-a4686710b7db",
-    "comments_count": "1",
-    "author": "user1",
-    "source": "http://127.0.0.1:3000/",
-    "origin": "http://127.0.0.1:3000/",
     "title": "post1",
+    "source": "https://spongebook.herokuapp.com/posts/bb1cb114-561e-4948-9891-bb33249bb380",
+    "origin": "https://spongebook.herokuapp.com/posts/bb1cb114-561e-4948-9891-bb33249bb380",
     "description": "",
-    "content": "this is post1 by user 1",
     "contentType": "text/markdown",
-    "isImage": false,
-    "images": "",
-    "categories": "",
-    "published": "2020-03-07T14:02:07.801178-07:00",
-    "updated": "2020-03-07T14:02:07.801211-07:00",
+    "content": "this is post 1 by user 2",
+    "author": {
+        "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+        "host": "https://spongebook.herokuapp.com/",
+        "displayName": "user2",
+        "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa"
+    },
+    "categories": [],
+    "comments": [
+        {
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user1",
+                "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+            },
+            "comment": "this is comment1 for post1 by user 1",
+            "contentType": "text/markdown",
+            "published": "2020-03-21T01:45:52-06:00",
+            "id": "ab7cb0f6-5018-4479-a5cc-442f566f852c"
+        },
+        {
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user1",
+                "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+            },
+            "comment": "this is comment2 for post1 by user 1",
+            "contentType": "text/markdown",
+            "published": "2020-03-21T01:46:49-06:00",
+            "id": "ab7cb0f6-5018-4479-a5cc-442f566f852e"
+        }
+    ],
+    "published": "2020-03-21T01:44:25.145297-06:00",
+    "id": "bb1cb114-561e-4948-9891-bb33249bb380",
     "visibility": "PUBLIC",
-    "visibleTo": "",
+    "visibleTo": [],
     "unlisted": false
 }
 ```
@@ -95,48 +185,50 @@ Response status code and body format:
     "detail": "Not found."
 }
 ```
-#### 4. As an author, post a post: ``/api/post/  POST``
+#### 4. As an author, post a post: ``/posts  POST``
 Request format: Authorization required.
 
 ```
-{	
-	"title": "post4",
-	"description": "des4",            //optional, default: ""
-	"content": "This post4 by user3",  
-	"contentType": "text/plain",      //optional, default: text/markdown
-	"isImage": false,                 //optional, default: false
-	"visibility": "PUBLIC",           //optional, default: public
-	"visibleTo": "",                  //optional, default: null
-	"unlisted": false                 //optional, default: false
+{
+    "title": "post5",
+    "description": "des 5",
+    "contentType": "text/plain",
+    "content": "this is post5 by user1",
+    "categories": ["study"],
+    "visibility": "PRIVATE",
+    "visibleTo": ["https://spongebook.herokuapp.com/posts/49db2666-1cb5-4f96-bd29-c275db38d1e1"],
+    "unlisted": true
 }
 ```
-Note: 
-
-If **isImage** is **false**: contentType is chosen from {"text/plain", "text/markdown"}
-
-If **isImage** is **true**: contentType is chosen from {"image/png;base64", "image/jpeg;base64"}.
 
 Response status code and body format:
 
 ```
 201 Created
 {
-    "id": "6ebf542e-37ab-4a2c-9672-a25df0964041",
-    "comments_count": "0",
-    "source": "http://127.0.0.1:3000/",
-    "origin": "http://127.0.0.1:3000/",
-    "title": "post4",
-    "description": "des4",
-    "content": "This post4 by user3",
+    "title": "post5",
+    "source": "https://spongebook.herokuapp.com/posts/95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "origin": "https://spongebook.herokuapp.com/posts/95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "description": "des 5",
     "contentType": "text/plain",
-    "isImage": false,
-    "images": null,
-    "categories": null,
-    "published": "2020-02-27T16:04:52.925429-07:00",
-    "visibility": "PUBLIC",
-    "visibleTo": null,
-    "unlisted": false,
-    "author": 7
+    "content": "this is post5 by user1",
+    "author": {
+        "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+        "host": "https://spongebook.herokuapp.com/",
+        "displayName": "user1",
+        "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+    },
+    "categories": [
+        "study"
+    ],
+    "comments": [],
+    "published": "2020-03-21T02:34:03.049429-06:00",
+    "id": "95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "visibility": "PRIVATE",
+    "visibleTo": [
+        "https://spongebook.herokuapp.com/posts/49db2666-1cb5-4f96-bd29-c275db38d1e1"
+    ],
+    "unlisted": true
 }
 ```
 ```
@@ -148,11 +240,11 @@ Response status code and body format:
 }
 ```
 
-#### 5. As an author, update a post: ``/api/post/{POSTID}/  PATCH``
+#### 5. As an author, update a post: ``/posts/{POST_ID}  PATCH``
 Request format: Authorization required.
 ```
 {
-    "description": "des5"
+    "description": "des6"
 }
 ```
 
@@ -160,27 +252,34 @@ Response status code and body format:
 ```
 200 OK
 {
-    "id": "86b21c27-dc5a-481b-bf4c-dc684c6cff87",
-    "comments_count": "1",
-    "source": "http://127.0.0.1:3000/",
-    "origin": "http://127.0.0.1:3000/",
-    "title": "post4",
-    "description": "des5",
-    "content": "This post4 by user3",
+    "title": "post5",
+    "source": "https://spongebook.herokuapp.com/posts/95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "origin": "https://spongebook.herokuapp.com/posts/95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "description": "des6",
     "contentType": "text/plain",
-    "isImage": false,
-    "images": "",
-    "categories": "",
-    "published": "2020-02-27T15:12:39.212871-07:00",
-    "visibility": "PUBLIC",
-    "visibleTo": "",
-    "unlisted": false,
-    "author": 7
+    "content": "this is post5 by user1",
+    "author": {
+        "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+        "host": "https://spongebook.herokuapp.com/",
+        "displayName": "user1",
+        "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+    },
+    "categories": [
+        "study"
+    ],
+    "comments": [],
+    "published": "2020-03-21T02:34:03.049429-06:00",
+    "id": "95417cb7-9852-4531-b5b7-8723c5f82a07",
+    "visibility": "PRIVATE",
+    "visibleTo": [
+        "https://spongebook.herokuapp.com/posts/49db2666-1cb5-4f96-bd29-c275db38d1e1"
+    ],
+    "unlisted": true
 }
 ```
 
 Response status code and body format:
-#### 6. As an author, delete a post: ``/api/post/{POSTID}/  DELETE``
+#### 6. As an author, delete a post: ``/posts/{POST_ID}  DELETE``
 Request format:  Body not required. Authorization required.
 
 Response status code and body format:
