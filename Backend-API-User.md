@@ -75,7 +75,7 @@ Response status code and body format:
     ]
 }
 ```
-#### 3. As anyone (even anonymous), view all authors' profiles: ``/api/user/author/  GET``
+#### 3. As anyone (even anonymous), view all authors' profiles on the local server: ``/api/user/author/  GET``
 Request format: Body not required.
 
 Response status code and body format:
@@ -83,70 +83,68 @@ Response status code and body format:
 200 OK
 [
     {
-        "username": "user1",
-        "email": "user1@email.com",
-        "first_name": "",
-        "last_name": "",
-        "host": "http://127.0.0.1:3000/",
+        "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+        "host": "https://spongebook.herokuapp.com/",
+        "displayName": "user1",
+        "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+        "friends": [],
         "github": null,
-        "bio": null,
-        "url": "http://127.0.0.1:3000/author/user1"
+        "email": "user1@email.com",
+        "bio": null
     },
     {
-        "username": "user2",
-        "email": "user2@gmail.com",
-        "first_name": "",
-        "last_name": "",
-        "host": "http://127.0.0.1:3000/",
+        "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+        "host": "https://spongebook.herokuapp.com/",
+        "displayName": "user2",
+        "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
+        "friends": [],
         "github": null,
-        "bio": null,
-        "url": "http://127.0.0.1:3000/author/user2"
+        "email": "user2@email.com",
+        "bio": ""
     }
 ]
 ```
-#### 4. As anyone (even anonymous), view an author's profile: ``/api/user/author/{USERNAME}/  GET``
+#### 4. As anyone (even anonymous), view an author's profile: ``author/{AUTHOR_ID}  GET``
+Example: {AUTHOR_ID} = 41f7b891-e535-44ef-a795-b15f1dbab03
+```
+http://127.0.0.1:8000/author/41f7b891-e535-44ef-a795-b15f1dbab035 GET
+```
 Request format: Body not required.
 
 Response status code and body format:
 ```
 200 OK
 {
-    "username": "user1",
-    "email": "user1@email.com",
-    "first_name": "",
-    "last_name": "",
-    "host": "http://127.0.0.1:3000/",
+    "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "host": "https://spongebook.herokuapp.com/",
+    "displayName": "user1",
+    "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "friends": [],
     "github": null,
-    "bio": null,
-    "url": "http://127.0.0.1:3000/author/user1"
+    "email": "user1@email.com",
+    "bio": null
 }
 ```
-#### 5. Update an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  PATCH``
+#### 5. Update an author's profile as its owner or admin: ``/author/{AUTHOR_ID}  PATCH``
 Request format: Authorization required
 ```
 {
-    "username": "user2",
-    "email": "user2@email.com",
-    "first_name": "",
-    "last_name": "",
-    "host": "http://127.0.0.1:3000/",
-    "github": "https://github.com/user2",
-    "displayName": "Jackie Chan",
-    "bio": "I am a student"
+    "github": "https://github.com/user1",
+    "bio": "Hi"
 }
 ```
 Response status code and body format:
 ```
 200 OK
 {
-    "username": "user2",
-    "email": "user2@email.com",
-    "first_name": "",
-    "last_name": "",
-    "host": "http://127.0.0.1:3000/",
-    "github": "http://github.com/user2",
-    "bio": "I am a student",
-    "url": "http://127.0.0.1:3000/author/user2"
+    "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "host": "https://spongebook.herokuapp.com/",
+    "displayName": "user1",
+    "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "friends": [],
+    "github": "https://github.com/user1",
+    "email": "user1@email.com",
+    "bio": "Hi"
 }
 ```
 ```
@@ -169,19 +167,8 @@ Response status code and body format:
     ]
 }
 ```
-```
-400 Bad Request
-{
-    "username": [
-        "A user with that username already exists."
-    ],
-    "email": [
-        "User with this email already exists."
-    ]
-}
-```
 
-#### 6. Delete an author's profile as its owner or admin: ``/api/user/author/{USERNAME}/  DELETE``
+#### 6. Delete an author's profile as its owner or admin: ``/author/{AUTHOR_ID}/  DELETE``
 Request format: Authorization required. Body not required.
 
 Response status code and body format:
@@ -204,20 +191,5 @@ Response status code and body format:
 403 Forbidden
 {
     "detail": "You must be the owner of the object."
-}
-```
-***
-#### 7. Get a list of usernames : ``/api/user/author/username_list/  GET`` 
-Request format: Body not required. Authorization required.
-
-Response status code and body format:
-```
-200
-{
-    "usernames": [
-        "user1",
-        "user2",
-        "user3"
-    ]
 }
 ```
