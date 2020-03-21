@@ -8,6 +8,7 @@ Response status code and body format:
 {
     "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
     "host": "https://spongebook.herokuapp.com/",
+    "username": "user1",
     "displayName": "user1",
     "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
     "friends": [],
@@ -85,6 +86,7 @@ Response status code and body format:
     {
         "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
         "host": "https://spongebook.herokuapp.com/",
+        "username": "user1",
         "displayName": "user1",
         "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
         "friends": [],
@@ -95,6 +97,7 @@ Response status code and body format:
     {
         "id": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
         "host": "https://spongebook.herokuapp.com/",
+        "username": "user2",
         "displayName": "user2",
         "url": "https://spongebook.herokuapp.com/author/1d507e56-a6c6-42ca-be76-b6feb2cacfaa",
         "friends": [],
@@ -117,6 +120,7 @@ Response status code and body format:
 {
     "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
     "host": "https://spongebook.herokuapp.com/",
+    "username": "user2",
     "displayName": "user1",
     "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
     "friends": [],
