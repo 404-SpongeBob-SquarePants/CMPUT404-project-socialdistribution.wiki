@@ -1,113 +1,111 @@
-**Default Headers in HTTP requests**
+# Default Headers in HTTP requests
 ```
-"Authorization" : "Token {706ffb1b305d4-----ATOKEN---5e34d99ec}"  // if (Authorization) specified below
+"Authorization" : "Basic {dXNlcjJAZW1ha--ATOKEN--WwuY29tOnBhc3Nxd2Vy}"  // if (Authorization) specified.
 "Content-type" : "application/json"
 ```
-***
 
-#### 1. As an author, get my friend requests: ``/api/friend/friend_request/  GET`` 
+#### 1. As an author, get my friend requests: ``/author/<authorid>/friendrequests  GET`` 
 Response status code and body format:
 ```
 200 OK
-[
-    {
-        "id": "0f00f20d-3e13-46bd-abd3-4b1ca7842629",
-        "date": "2020-03-07",
-        "status": "U",
-        "f1Id": "user1",
-        "f2Id": "user2"
-    },
-    {
-        "id": "566ecfe7-ca49-4a90-abd0-446ea98f17a6",
-        "date": "2020-03-07",
-        "status": "U",
-        "f1Id": "user1",
-        "f2Id": "user3"
-    },
-    {
-        "id": "5df37104-cd60-4e7d-adb5-9e396fa8632e",
-        "date": "2020-03-07",
-        "status": "U",
-        "f1Id": "user1",
-        "f2Id": "user4"
-    }
-]
+{
+    "query": "friend requests",
+    "authors": [
+        "https://spongebook.herokuapp.com/author/ab187a84-7eb2-4970-9535-815311b3c874"
+    ]
+}
 ```
 
-#### 2. As an author, get my friends: ``/api/friend/my_friends/  GET`` 
+#### 2. As an author, get my friends: ``/author/<authorid>/friends/  GET`` 
 Response status code and body format:
 ```
 200 OK
-[
-    {
-        "id": "566ecfe7-ca49-4a90-abd0-446ea98f17a6",
-        "date": "2020-03-07",
-        "status": "A",
-        "f1Id": "user1",
-        "f2Id": "user3"
-    },
-    {
-        "id": "5df37104-cd60-4e7d-adb5-9e396fa8632e",
-        "date": "2020-03-07",
-        "status": "A",
-        "f1Id": "user1",
-        "f2Id": "user4"
-    },
-    {
-        "id": "accc001e-981a-484c-abc8-5e879be77f73",
-        "date": "2020-03-07",
-        "status": "A",
-        "f1Id": "user6",
-        "f2Id": "user1"
-    }
-]
+{
+	"query":"friends",
+	"author":"<authorid>",
+	# Array of Author ids
+	"authors": [
+	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+  	]
+}
 ```
 
-#### 3. As an author, add a friend request: ``/api/friend/friend_request/  POST`` 
+#### 3. As an author, add a friend request: ``/friendrequest/  POST`` 
 Request format:
 ```
 {
-    "f2Id":"user5"
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	}
 }
 ```
 Response status code and body format:
 ```
 201 Created
 {
-    "id": "13f243ed-eb0d-4233-96e8-e25774ea32e5",
-    "date": "2020-03-07",
-    "status": "U",
-    "f1Id": "user1",
-    "f2Id": "user5"
+
 }
 ```
 
-#### 4. As an author, accept friend request: ``/api/friend/friend_request/{friend_request_id}  PATCH`` 
+#### 4. As an author, accept friend request: ``/friendrequest PATCH`` 
 Request format:
 ```
 {
-    "f1Id":"user1",
-    "status","A"
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	},
+        "status":"A"
 }
 ```
 Response status code and body format:
 ```
 200 OK
 {
-    "id": "13f243ed-eb0d-4233-96e8-e25774ea32e5",
-    "date": "2020-03-07",
-    "status": "A",
-    "f1Id": "user1",
-    "f2Id": "user5"
 }
 ```
 
-#### 5. As an author, remove my friend: ``/api/friend/my_friends/{friend_id}  PATCH`` 
+#### 5. As an author, remove my friend: ``/friendrequest  PATCH`` 
 Request format:
 ```
 {
-    "f1Id","user1",
-    "status","R"
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	},
+        "status":"R"
 }
 ```
 Response status code and body format:
@@ -117,12 +115,25 @@ Response status code and body format:
 }
 ```
 
-#### 6. As an author, reject friend request: ``/api/friend/friend_request/{friend_request_id}  PATCH`` 
+#### 6. As an author, reject friend request: ``/friendrequest  PATCH`` 
 Request format:
 ```
 {
-    "f1Id":"user1",
-    "status","R"
+	"query":"friendrequest",
+	"author": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Greg Johnson"
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	},
+	"friend": {
+		"id":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e637281",
+		"host":"http://127.0.0.1:5454/",
+		"displayName":"Lara Croft",
+                "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+
+	},
+        "status","R"
 }
 ```
 Response status code and body format:
@@ -132,24 +143,18 @@ Response status code and body format:
 }
 ```
 
-#### 7. As an author, I want to know if I am friend with another author: ``/api/friend/if_friend/{username}  GET``
+#### 7. As an author, I want to know if I am friend with another author: ``/author/<authorid>/friends/<authorid2>  GET``
 Response status code and body format:
 ```
-200 OK
-{
-    "status":"friend"
+{	"query":"friends",
+        # Array of Author UUIDs
+        "authors":[
+            "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+            "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891"
+        ],
+        # boolean true or false
+        "friends": true
 }
 ```
-```
-200 OK
-{
-    "status":"unfriend"
-}
-```
-```
-200 OK
-{
-    "status":"pending"
-}
-```
+
 
