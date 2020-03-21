@@ -129,22 +129,24 @@ Response status code and body format:
 Request format: Authorization required
 ```
 {
-    "github": "https://github.com/user1",
-    "bio": "Hi"
+    "github": "http://127.0.0.1:8000/",
+    "displayName": "user1 displayname",
+    "bio": "Hi, I am Jay"
 }
 ```
 Response status code and body format:
 ```
 200 OK
 {
-    "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "id": "https://spongebook.herokuapp.com/author/21276963-75a5-466a-8a8a-295584b00bc4",
     "host": "https://spongebook.herokuapp.com/",
-    "displayName": "user1",
-    "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "username": "user1",
+    "displayName": "user1 displayname",
+    "url": "https://spongebook.herokuapp.com/author/21276963-75a5-466a-8a8a-295584b00bc4",
     "friends": [],
-    "github": "https://github.com/user1",
+    "github": "http://127.0.0.1:8000/",
     "email": "user1@email.com",
-    "bio": "Hi"
+    "bio": "Hi, I am Jay"
 }
 ```
 ```
