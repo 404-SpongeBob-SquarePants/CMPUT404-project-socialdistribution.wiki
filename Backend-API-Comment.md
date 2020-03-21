@@ -8,13 +8,13 @@ Request format: Body required. Authorization required.
 	"query": "addComment",
 	"post":"http://127.0.0.1:8000/posts/bb1cb114-561e-4948-9891-bb33249bb380",
 	"comment":{
-	    "author":{
-           "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
-		   "host":"http://127.0.0.1:5454/",
-		   "displayName":"Greg Johnson",
-           "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
-		   "github": "http://github.com/gjohnson"
-	   },
+	   	"author":{
+                	"id":"http://127.0.0.1:5454/author/1d698d25-ff00-8f75-3845-3c120f581471",
+                	"host":"http://127.0.0.1:5454/",
+	        	"displayName":"Greg Johnson",
+                	"url":"http://127.0.0.1:5454/author/1d698d25-ff00-8f75-3845-3c120f581471",
+			"github": "http://github.com/gjohnson"
+	        },
 	   "comment":"this is comment 3 for post 1 by user 1",
 	   "contentType":"text/markdown",
 	   "published":"2015-03-09T13:07:04+00:00",
