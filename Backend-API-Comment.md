@@ -1,25 +1,34 @@
 ## **Post**
 
-#### 1. As a author, post a comment: ``/api/post/{POST_ID}/post_comment/  POST`` 
+#### 1. As an author, post a comment to a post: ``/posts/{POST_ID}/comments  POST`` 
 
 Request format: Body required. Authorization required.
 ```
 {
-    "content": "this is comment 1 for post 1 by user 3",
-    "contentType": "text/markdown"                         //optinal, default: "text/markdown"
+	"query": "addComment",
+	"post":"http://127.0.0.1:8000/posts/bb1cb114-561e-4948-9891-bb33249bb380",
+	"comment":{
+	    "author":{
+           "id":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+		   "host":"http://127.0.0.1:5454/",
+		   "displayName":"Greg Johnson",
+           "url":"http://127.0.0.1:5454/author/1d698d25ff008f7538453c120f581471",
+		   "github": "http://github.com/gjohnson"
+	   },
+	   "comment":"this is comment 3 for post 1 by user 1",
+	   "contentType":"text/markdown",
+	   "published":"2015-03-09T13:07:04+00:00",
+	   "id":"de305d54-75b4-431b-adb2-eb6b9e546013"
+	}
 }
 ```
 Response status code and body format:
 ```
 201 Created
 {
-    "id": "af19a7a6-3d78-47cf-aff6-2118a4de7857",
-    "post": "ef281d7e-1df7-46b7-b112-595f0e97167b",
-    "content": "this is comment 1 for post 1 by user 3",
-    "contentType": "text/markdown",
-    "published": "2020-03-07T21:17:05.938526-07:00",
-    "updated": "2020-03-07T21:17:05.938576-07:00",
-    "author": "user3"
+    "query": "addComment",
+    "success": "true",
+    "message": "Comment Added"
 }
 ```
 ```
@@ -28,71 +37,43 @@ Response status code and body format:
     "detail": "Invalid token."
 }
 ```
-#### 2. As anyone, view all comments of a post: ``/api/post/{POST_ID}/get_comments/ GET`` 
+#### 2. As anyone, view all comments of a post: ``/posts/{POST_ID}/comments GET`` 
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
 ```
 200 OK
-[
-    {
-        "id": "af19a7a6-3d78-47cf-aff6-2118a4de7857",
-        "post": "ef281d7e-1df7-46b7-b112-595f0e97167b",
-        "content": "this is comment 1 for post 1 by user 3",
-        "contentType": "text/markdown",
-        "published": "2020-03-07T21:17:05.938526-07:00",
-        "updated": "2020-03-07T21:17:05.938576-07:00",
-        "author": "user3"
-    },
-    {
-        "id": "d42d29a1-a52e-4fd2-9278-e5cc8de04a2c",
-        "post": "ef281d7e-1df7-46b7-b112-595f0e97167b",
-        "content": "this is comment 2 for post 1 by user 3",
-        "contentType": "text/markdown",
-        "published": "2020-03-07T21:22:49.027057-07:00",
-        "updated": "2020-03-07T21:22:49.027096-07:00",
-        "author": "user3"
-    }
-]
-```
-#### 3. As anyone, update a specific comment: ``/api/comment/{COMMENT_ID}/  PATCH`` 
-
-Request format: Body required. Authorization required.
-```
-{	
-	"content":"this is comment 2 for post 1 by user 3 updated" 
-}
-```
-Response status code and body format:
-```
-200 OK
 {
-    "id": "af19a7a6-3d78-47cf-aff6-2118a4de7857",
-    "post": "ef281d7e-1df7-46b7-b112-595f0e97167b",
-    "content": "this is comment 2 for post 1 by user 3 updated",
-    "contentType": "text/markdown",
-    "published": "2020-03-07T21:17:05.938526-07:00",
-    "updated": "2020-03-07T21:26:29.167421-07:00",
-    "author": "user3"
-}
-```
-```
-404 Not Found
-{
-    "detail": "Not found."
-}
-```
-#### 4. As an author, delete a comment: ``/api/comment/{COMMENT_ID}/  DELETE``
-Request format: Body not required. Authorization required.
-
-Response status code and body format:
-
-```
-204 No Content
-```
-```
-400 Not Found
-{
-    "detail": "Not found."
+    "query": "comments",
+    "count": 2,
+    "size": 50,
+    "next": null,
+    "previous": null,
+    "comments": [
+        {
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user1",
+                "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+            },
+            "comment": "this is comment2 for post1 by user 1",
+            "contentType": "text/markdown",
+            "published": "2020-03-21T01:46:49-06:00",
+            "id": "ab7cb0f6-5018-4479-a5cc-442f566f852e"
+        },
+        {
+            "author": {
+                "id": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2",
+                "host": "https://spongebook.herokuapp.com/",
+                "displayName": "user1",
+                "url": "https://spongebook.herokuapp.com/author/974dff1d-42eb-441e-9f1f-4d43acd5c0e2"
+            },
+            "comment": "this is comment1 for post1 by user 1",
+            "contentType": "text/markdown",
+            "published": "2020-03-21T01:45:52-06:00",
+            "id": "ab7cb0f6-5018-4479-a5cc-442f566f852c"
+        }
+    ]
 }
 ```
