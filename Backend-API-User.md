@@ -199,3 +199,40 @@ Response status code and body format:
     "detail": "You must be the owner of the object."
 }
 ```
+
+#### 7. Get an author's GitHub token as its owner or admin: ``/author/{AUTHOR_ID}/github_token  GET``
+Request format: Authorization required. Body not required.
+
+Response status code and body format:
+```
+200 OK
+{
+    "GithubToken": "token"
+}
+```
+```
+401 Unauthorized
+{
+    "detail": "Authentication credentials were not provided."
+}
+```
+```
+401 Unauthorized
+{
+    "detail": "Invalid token."
+}
+```
+```
+403 Forbidden
+{
+    "detail": "You must be the owner of the object."
+}
+```
+
+#### 8. Update an author's GitHub token as its owner or admin: ``/author/{AUTHOR_ID}/github_token  POST``
+Request format: Authorization required. Body not required.
+
+Response status code and body format:
+```
+204 No Content
+```
