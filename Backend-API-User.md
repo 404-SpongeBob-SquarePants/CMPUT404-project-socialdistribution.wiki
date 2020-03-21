@@ -6,34 +6,34 @@
 ***
 
 ## **Author and Admin**
-#### 0. Get current logged-in user, signup: ``/api/user/author/current_user/  GET`` 
+#### 0. Get current logged-in user profile: ``/author/current_user/  GET`` 
 Request format: Body not required. Authorization required.
 
 Response status code and body format:
 ```
 200
 {
-    "username": "user3",
-    "email": "user3@email.com",
-    "displayName": null,
-    "host": "http://127.0.0.1:3000/",
+    "id": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "host": "https://spongebook.herokuapp.com/",
+    "displayName": "user1",
+    "url": "https://spongebook.herokuapp.com/author/41f7b891-e535-44ef-a795-b15f1dbab035",
+    "friends": [],
     "github": null,
-    "bio": null,
-    "url": "http://127.0.0.1:3000/author/user3",
-    "is_staff" : true
+    "email": "user1@email.com",
+    "bio": null
 }
 ```
 ```
 401 Unauthorized //when token not provided.
 ```
-#### 1. As an author, signup: ``/api/user/signup/  POST`` 
+#### 1. As an admin or author, signup: ``/signup/  POST`` 
 Request format:
 ```
 {
-	"username":"user2",
-	"email":"user2@gmail.com",
-	"password1":"passqwer",
-	"password2":"passqwer"
+    "username":"user2",
+    "email": "user2@email.com",
+    "password1": "passqwer",
+    "password2": "passqwer"
 }
 ```
 Response status code and body format:
@@ -43,69 +43,12 @@ Response status code and body format:
     "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
 }
 ```
-```
-400 Bad Request
-{
-    "non_field_errors": [
-        "User is not approved yet."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "non_field_errors": [
-        "This email has not registered yet."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "non_field_errors": [
-        "The two password fields didn't match."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "username": [
-        "A user with that username already exists."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "username": [
-        "The email and the password are not matched."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "email": [
-        "A user is already registered with this e-mail address."
-    ]
-}
-```
-```
-400 Bad Request
-{
-    "password1": [
-        "This password is too short. It must contain at least 8 characters.",
-        "This password is too common."
-    ]
-}
-```
-#### 2. As an admin or author, login: ``/api/user/login/  POST`` 
+#### 2. As an author, login: ``/api/user/login/  POST`` 
 Request format:
 ```
 {
-    "email":"user1@email.com",
-    "password":"passqwer"
+	"email":"user2@gmail.com",
+	"password":"passqwer"
 }
 ```
 Response status code and body format:
@@ -116,18 +59,26 @@ Response status code and body format:
 }
 ```
 ```
-400 Bad request
+400 Bad Request
 {
     "non_field_errors": [
-        "The email and the password is not matched."
+        "Please wait for the approval of administrator"
     ]
 }
 ```
 ```
-400 Bad request
+400 Bad Request
 {
     "non_field_errors": [
         "This email has not registered yet."
+    ]
+}
+```
+```
+400 Bad Request
+{
+    "username": [
+        "The email and the password are not matched."
     ]
 }
 ```
