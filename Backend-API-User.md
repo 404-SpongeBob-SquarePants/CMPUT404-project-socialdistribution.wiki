@@ -75,7 +75,7 @@ Response status code and body format:
     ]
 }
 ```
-#### 3. As anyone (even anonymous), view all authors' profiles on the local server: ``/api/user/author/  GET``
+#### 3. As anyone (even anonymous), view all authors' profiles on the local server: ``/author  GET``
 Request format: Body not required.
 
 Response status code and body format:
