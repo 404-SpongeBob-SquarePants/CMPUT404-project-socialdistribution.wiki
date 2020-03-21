@@ -36,7 +36,7 @@ Response status code and body format:
     "key": "cf0fef90f1ad4572e313df0fda01f00ca77be14f"
 }
 ```
-#### 2. As an author, login: ``/api/user/login/  POST`` 
+#### 2. As an author, login: ``/login  POST`` 
 Request format:
 ```
 {
