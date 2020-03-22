@@ -1,10 +1,4 @@
-# Default Headers in HTTP requests
-```
-"Authorization" : "Basic {dXNlcjJAZW1ha--ATOKEN--WwuY29tOnBhc3Nxd2Vy}"  // if (Authorization) specified.
-"Content-type" : "application/json"
-```
-
-#### 1. As an author, get my friend requests: ``/author/<authorid>/friendrequests  GET`` 
+#### 1. As an author, get my friend requests: ``/author/<AUTHOR_ID>/friendrequests  GET`` 
 Response status code and body format:
 ```
 200 OK
@@ -16,7 +10,7 @@ Response status code and body format:
 }
 ```
 
-#### 2. As an author, get my friends: ``/author/<authorid>/friends/  GET`` 
+#### 2. As an author, get my friends: ``/author/<AUTHOR_ID>/friends/  GET`` 
 Response status code and body format:
 ```
 200 OK
@@ -143,7 +137,7 @@ Response status code and body format:
 }
 ```
 
-#### 7. As an author, I want to know if I am friend with another author: ``/author/<authorid>/friends/<authorid2>  GET``
+#### 7. As an author, I want to know if I am friend with another author: ``/author/<AUTHOR1_ID>/friends/<AUTHOR2_ID>  GET``
 Response status code and body format:
 ```
 {	"query":"friends",
