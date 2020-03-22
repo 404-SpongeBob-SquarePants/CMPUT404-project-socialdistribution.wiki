@@ -107,7 +107,7 @@ Response status code and body format:
     }
 ]
 ```
-#### 4. As anyone (even anonymous), view an author's profile: ``author/{AUTHOR_ID}  GET``
+#### 4. As anyone (even anonymous), view an author's profile: ``/author/{AUTHOR_ID}  GET``
 Example: {AUTHOR_ID} = 41f7b891-e535-44ef-a795-b15f1dbab03
 ```
 http://127.0.0.1:8000/author/41f7b891-e535-44ef-a795-b15f1dbab035 GET
