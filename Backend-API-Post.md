@@ -198,7 +198,7 @@ Request format: Authorization required.
     "content": "this is post5 by user1",
     "categories": ["study"],
     "visibility": "PRIVATE",
-    "visibleTo": ["https://spongebook.herokuapp.com/posts/49db2666-1cb5-4f96-bd29-c275db38d1e1"],
+    "visibleTo": ["https://spongebook.herokuapp.com/author/49db2666-1cb5-4f96-bd29-c275db38d1e1"],
     "unlisted": true
 }
 ```
@@ -228,7 +228,7 @@ Response status code and body format:
     "id": "95417cb7-9852-4531-b5b7-8723c5f82a07",
     "visibility": "PRIVATE",
     "visibleTo": [
-        "https://spongebook.herokuapp.com/posts/49db2666-1cb5-4f96-bd29-c275db38d1e1"
+        "https://spongebook.herokuapp.com/author/49db2666-1cb5-4f96-bd29-c275db38d1e1"
     ],
     "unlisted": true
 }
