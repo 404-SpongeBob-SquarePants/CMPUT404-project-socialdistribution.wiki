@@ -2,6 +2,8 @@
 
 #### 0. As anyone, view an author's timeline posts: ``/author/{AUTHOR_ID}/posts  GET`` 
 
+``/author/{AUTHOR_ID}/posts?page=5  GET`` 
+
 Request format: Body not required. Authorization optional.
 
 Response status code and body format:
