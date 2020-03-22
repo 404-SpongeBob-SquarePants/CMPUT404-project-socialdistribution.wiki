@@ -24,8 +24,38 @@ Response status code and body format:
   	]
 }
 ```
+#### 3. if anyone in the list is a friend: ``/author/<AUTHOR_ID>/friends  POST`` 
+Request format:
+```
+{
+	"query":"friends",
+	"author":"<authorid>",
+	# Array of Author ids
+	"authors": [
+	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+	    "...",
+	    "...",
+	    "..."
+  	]
+}
+```
+Response status code and body format:
+```
+200 OK
+{
+	"query":"friends",
+ 	"author":"<authorid>", # where <authorid> is the full URL of the author in question
+ 	# Array of Author ids who are friends
+	"authors": [
+	    "http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
+	    "http://127.0.0.1:5454/author/ae345d54-75b4-431b-adb2-fb6b9e547891",
+	    "..."
+  	]
+}
+```
 
-#### 3. As an author, add a friend request: ``/friendrequest/  POST`` 
+#### 4. As an author, add a friend request: ``/friendrequest/  POST`` 
 Request format:
 ```
 {
@@ -53,7 +83,7 @@ Response status code and body format:
 }
 ```
 
-#### 4. As an author, accept friend request: ``/friendrequest PATCH`` 
+#### 5. As an author, accept friend request: ``/friendrequest PATCH`` 
 Request format:
 ```
 {
@@ -81,7 +111,7 @@ Response status code and body format:
 }
 ```
 
-#### 5. As an author, remove my friend: ``/friendrequest  PATCH`` 
+#### 6. As an author, remove my friend: ``/friendrequest  PATCH`` 
 Request format:
 ```
 {
@@ -109,7 +139,7 @@ Response status code and body format:
 }
 ```
 
-#### 6. As an author, reject friend request: ``/friendrequest  PATCH`` 
+#### 7. As an author, reject friend request: ``/friendrequest  PATCH`` 
 Request format:
 ```
 {
@@ -137,7 +167,7 @@ Response status code and body format:
 }
 ```
 
-#### 7. As an author, I want to know if I am friend with another author: ``/author/<AUTHOR1_ID>/friends/<AUTHOR2_ID>  GET``
+#### 8. As an author, I want to know if I am friend with another author: ``/author/<AUTHOR1_ID>/friends/<AUTHOR2_ID>  GET``
 Response status code and body format:
 ```
 {	"query":"friends",
