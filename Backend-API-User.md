@@ -1,5 +1,5 @@
 ## **Author and Admin**
-#### 0. Get current logged-in user profile: ``/author/current_user/  GET`` 
+#### 0. Get current logged-in user profile: ``/author/current_user  GET`` 
 Request format: Body not required. Authorization required.
 
 Response status code and body format:
