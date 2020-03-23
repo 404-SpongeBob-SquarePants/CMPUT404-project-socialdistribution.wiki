@@ -157,7 +157,7 @@ Request format:
                 "url":"http://127.0.0.1:5454/author/de305d54-75b4-431b-adb2-eb6b9e546013",
 
 	},
-        "status","R"
+        "status":"R"
 }
 ```
 Response status code and body format:
