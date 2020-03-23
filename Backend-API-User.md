@@ -230,8 +230,12 @@ Response status code and body format:
 ```
 
 #### 8. Update an author's GitHub token as its owner or admin: ``/author/{AUTHOR_ID}/github_token  POST``
-Request format: Authorization required. Body not required.
-
+Request format: Authorization required.
+```
+{
+    "GithubToken": "token"
+}
+```
 Response status code and body format:
 ```
 204 No Content
