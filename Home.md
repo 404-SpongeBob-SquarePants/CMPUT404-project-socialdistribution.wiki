@@ -1,4 +1,4 @@
-# Welcome to the CMPUT404-project-socialdistribution wiki!
+## Welcome to the CMPUT404-project-socialdistribution wiki!
 
 ## Default Headers in HTTP requests
 ```
