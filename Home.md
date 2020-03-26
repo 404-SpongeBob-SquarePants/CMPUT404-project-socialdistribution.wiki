@@ -34,5 +34,4 @@ b'dXNlcjFAZW1haWwuY29tOnBhc3Nxd2Vy'
 
 [Backend Friend API](https://github.com/404-SpongeBob-SquarePants/CMPUT404-project-socialdistribution/wiki/Backend-API-Friend)
 
-Backend Node API (In progress)
 
