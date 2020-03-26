@@ -1,6 +1,6 @@
 ## Welcome to the CMPUT404-project-socialdistribution wiki!
 
-## Default Headers in HTTP requests
+### Default Headers in HTTP requests
 ```
 "Authorization" : "Basic {dXNlcjJAZW1ha--ATOKEN--WwuY29tOnBhc3Nxd2Vy}"  // if (Authorization) specified.
 "Content-type" : "application/json"
@@ -24,7 +24,7 @@ In python3, you can convert utf-8 string to base64 encoding by:
 b'dXNlcjFAZW1haWwuY29tOnBhc3Nxd2Vy'
 ```
 
-## API Links:
+### API Links:
 
 [Backend User API](https://github.com/404-SpongeBob-SquarePants/CMPUT404-project-socialdistribution/wiki/Backend-API-User)
 
