@@ -168,6 +168,9 @@ Response status code and body format:
 ```
 
 #### 8. As an author, I want to know if I am friend with another author: ``/author/<AUTHOR1_ID>/friends/<AUTHOR2_ID>  GET``
+
+<AUTHOR1_ID> is a uuid, <AUTHOR2_ID> is an url: servive/author/<uuid>, this is required in the exampple-article.json.
+
 Response status code and body format:
 ```
 {	"query":"friends",
