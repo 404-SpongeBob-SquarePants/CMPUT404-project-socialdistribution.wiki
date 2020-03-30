@@ -73,7 +73,7 @@ handleSubmit = () => {
   };
 ```
 
-#### 4. DELETE request Example
+#### DELETE request Example
 ```
 showDeleteConfirm = (postId, author) => {
         confirm({
