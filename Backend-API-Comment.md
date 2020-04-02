@@ -1,4 +1,4 @@
-## **Post**
+## **Comment**
 
 #### 1. As an author, post a comment to a post: ``/posts/{POST_ID}/comments  POST`` 
 
