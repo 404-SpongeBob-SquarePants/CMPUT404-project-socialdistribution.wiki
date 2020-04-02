@@ -1,4 +1,4 @@
-In the project, AJAX is used in making GET/POST/PATCH/DELETE requests from React Frontend to Django Backend.
+In this web application, AJAX is used in making GET/POST/PATCH/DELETE requests from React Frontend to Django Backend.
 
 #### GET Request Example
 ```
