@@ -1,2 +1,21 @@
-Using WhiteNoise with Django
-* Retrieved from http://whitenoise.evans.io/en/stable/django.html on March 1st, 2020.
+Using WhiteNoise with Django:
+* Retrieved from http://whitenoise.evans.io/en/stable/django.html Accessed on March 1st, 2020.
+
+Base64 image:
+* Retrieved from  https://stackoverflow.com/questions/51421348/how-to-get-the-path-of-an-uploaded-file-in-reactjs
+Accessed on April 4th, 2020
+
+Category tag:
+* Retrieved from  https://ant.design/components/tag/ Accessed on April 1st, 2020
+
+Post display:
+* Retrieved from  https://ant.design/components/list/ Accessed on February 24st, 2020
+
+Modal:
+* Retrieved from  https://ant.design/components/modal/ Accessed on April 1st, 2020
+
+Spin:
+* Retrieved from https://ant.design/components/spin/ Accessed on March 27th, 2020
+
+Upload image button:
+* Retrieved from https://www.w3schools.com/howto/howto_html_file_upload_button.asp Accessed on April 3rd, 2020
