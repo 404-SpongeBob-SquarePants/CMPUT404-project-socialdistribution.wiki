@@ -28,3 +28,6 @@ Get values from a dictionary:
 
 Header bar image:
 * Retrieved from http://getwallpapers.com/collection/spongebob-squarepants-background Accessed on April 4th, 2020
+
+Select visible to:
+* Retrieved from https://ant.design/components/select-cn/#header Accessed on April 5th, 2020
