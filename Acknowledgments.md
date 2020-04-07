@@ -25,3 +25,6 @@ Convert time to ISO format:
 
 Get values from a dictionary:
 * Retrieved from https://stackoverflow.com/questions/9907419/how-to-get-a-key-in-a-javascript-object-by-its-value Accessed on April 6th, 2020
+
+Header bar image:
+* Retrieved from http://getwallpapers.com/collection/spongebob-squarepants-background Accessed on April 4th, 2020
