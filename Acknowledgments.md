@@ -1,3 +1,5 @@
+#### Code References
+--------------------------------------------------------------------------------------------------------------
 Using WhiteNoise with Django:
 * Retrieved from http://whitenoise.evans.io/en/stable/django.html Accessed on March 1st, 2020.
 
@@ -31,3 +33,6 @@ Header bar image:
 
 Select visible to:
 * Retrieved from https://ant.design/components/select-cn/#header Accessed on April 5th, 2020
+
+#### Image References
+--------------------------------------------------------------------------------------------------------------
