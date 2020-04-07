@@ -36,3 +36,14 @@ Select visible to:
 
 #### Image References
 --------------------------------------------------------------------------------------------------------------
+Login Spongebob:
+* http://www.pngplay.com/image/14816 Accessed on April 3rd, 2020
+
+Register Spongebob:
+* https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)#/media/File:SpongeBob_SquarePants_character.svg Accessed on April 3rd, 2020
+
+404:
+* https://i.pinimg.com/originals/25/fc/71/25fc71d737f96d0589af732f09ffca1b.png Accessed on April 3rd, 2020
+
+rock
+* https://www.123rf.com/photo_7784815_a-pile-of-different-boulders-and-rocks-.html Accessed on April 3rd, 2020
