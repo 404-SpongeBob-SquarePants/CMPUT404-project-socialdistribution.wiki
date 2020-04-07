@@ -19,3 +19,9 @@ Spin:
 
 Upload image button:
 * Retrieved from https://www.w3schools.com/howto/howto_html_file_upload_button.asp Accessed on April 3rd, 2020
+
+Convert time to ISO format:
+* Retrieved from https://stackoverflow.com/questions/17415579/how-to-iso-8601-format-a-date-with-timezone-offset-in-javascript Accessed on March 21st, 2020
+
+Get values from a dictionary:
+* Retrieved from https://stackoverflow.com/questions/9907419/how-to-get-a-key-in-a-javascript-object-by-its-value Accessed on April 6th, 2020
