@@ -48,3 +48,6 @@ Register Spongebob:
 
 rock
 * https://www.123rf.com/photo_7784815_a-pile-of-different-boulders-and-rocks-.html Accessed on April 3rd, 2020
+
+logo
+* https://www.flaticon.com/premium-icon/icons/svg/236/236621.svg
