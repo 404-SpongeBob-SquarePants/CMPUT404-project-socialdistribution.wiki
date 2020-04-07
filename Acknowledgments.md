@@ -12,6 +12,7 @@ Category tag:
 
 Post display:
 * Retrieved from  https://ant.design/components/list/ Accessed on February 24st, 2020
+* https://github.com/rexxars/react-markdown Accessed on April 1st, 2020
 
 Modal:
 * Retrieved from  https://ant.design/components/modal/ Accessed on April 1st, 2020
@@ -42,7 +43,7 @@ Login Spongebob:
 
 Register Spongebob:
 * https://en.wikipedia.org/wiki/SpongeBob_SquarePants_(character)#/media/File:SpongeBob_SquarePants_character.svg Accessed on April 3rd, 2020
-
+* https://lodash.com/docs/4.17.15 Accessed on March 20th, 2020
 404:
 * https://i.pinimg.com/originals/25/fc/71/25fc71d737f96d0589af732f09ffca1b.png Accessed on April 3rd, 2020
 
@@ -51,3 +52,5 @@ rock
 
 logo
 * https://www.flaticon.com/premium-icon/icons/svg/236/236621.svg
+
+
